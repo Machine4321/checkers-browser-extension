@@ -15,7 +15,7 @@
                  ],
     "name":  "next-checkers-move-extension",
     "description":  "Official Manifest V3 Browser Extension for Next Checkers Move (https://nextcheckersmove.com/) — 3400+ Elo AI Checkers Solver \u0026 1-32 PDN Coordinate Map.",
-    "author":  "Mikko Palovuori (https://nextcheckersmove.com/)",
+    "author":  "Next Checkers Move (https://nextcheckersmove.com/)",
     "homepage":  "https://nextcheckersmove.com/",
     "license":  "MIT"
 }

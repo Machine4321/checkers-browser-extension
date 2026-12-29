@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>checkers-browser-extension — Manifest V3 WebExtension &amp; 1–32 PDN Reference Map</title>
+  <meta name="description" content="Open-source zero-permission Manifest V3 WebExtension source for Next Checkers Move, featuring an interactive 1-32 WCDF PDN coordinate reference map and quick-launch tools for Chrome and Firefox.">
+  <link rel="canonical" href="https://machine4321.github.io/checkers-browser-extension/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Next Checkers Move — Browser Extension (Manifest V3)",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome, Firefox, Edge",
+    "url": "https://machine4321.github.io/checkers-browser-extension/",
+    "downloadUrl": "https://addons.mozilla.org/en-US/firefox/addon/next-checkers-move/",
+    "codeRepository": "https://github.com/Machine4321/checkers-browser-extension",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {
+      "@type": "Organization",
+      "name": "Next Checkers Move",
+      "url": "https://nextcheckersmove.com/"
+    },
+    "sameAs": [
+      "https://chromewebstore.google.com/detail/next-checkers-move-%E2%80%94-chec/eabhiphjbgjdpiooggkkaakpnoaenjel",
+      "https://addons.mozilla.org/en-US/firefox/addon/next-checkers-move/",
+      "https://github.com/Machine4321/checkers-browser-extension"
+    ]
+  }
+  </script>
+  <style>
+    :root{--bg:#020617;--card:#0f172a;--surface:#1e293b;--border:#334155;--text:#f8fafc;--muted:#94a3b8;--sky:#38bdf8;--green:#34d399;--gold:#fbbf24}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+    .wrap{max-width:960px;margin:0 auto;padding:30px 16px 56px}
+    .badge{display:inline-block;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.4);color:var(--sky);border-radius:999px;padding:3px 11px;font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+    h1{font-size:clamp(1.5rem,3.4vw,2.15rem);margin:0 0 8px;line-height:1.2}
+    .sub{color:var(--muted);max-width:720px;margin:0 0 20px;font-size:.95rem}
+    .grid{display:grid;grid-template-columns:minmax(270px,360px) minmax(0,1fr);gap:24px;align-items:start}
+    @media(max-width:740px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+    .mini-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #1e293b}
+    .mini-brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem}
+    .mini-brand img{width:24px;height:24px;border-radius:6px}
+    .elo-pill{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);color:var(--gold);font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px}
+    .mini-board{display:grid;grid-template-columns:repeat(8,1fr);border:2px solid #475569;border-radius:8px;overflow:hidden;aspect-ratio:1/1}
+    .sq{display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;user-select:none}
+    .sq.light{background:#e2e8f0}
+    .sq.dark{background:#1e293b;color:#94a3b8;cursor:pointer}
+    .sq.dark:hover{background:#334155;color:var(--sky)}
+    .sq.dark.active{background:#0284c7;color:#fff}
+    .info-bar{margin-top:8px;font-size:.82rem;color:#cbd5e1;text-align:center;min-height:20px;font-weight:600}
+    .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:9px;text-decoration:none;font-weight:700;font-size:.88rem;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+    .btn:hover{border-color:var(--sky)}
+    .btn.primary{background:#059669;border-color:#10b981;color:#fff}
+    .btn.firefox{background:rgba(168,85,247,.16);border-color:rgba(168,85,247,.45);color:#e9d5ff}
+    .btn.chrome{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.45);color:#fde68a}
+    .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+    .link-card{display:block;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 12px;text-decoration:none;color:var(--text)}
+    .link-card:hover{border-color:var(--green)}
+    .link-card strong{display:block;font-size:.9rem;color:#fff;margin-bottom:2px}
+    .link-card span{font-size:.78rem;color:var(--muted)}
+    code{background:var(--bg);border:1px solid var(--border);padding:2px 6px;border-radius:5px;color:var(--green);font-size:.84em}
+    footer{margin-top:34px;padding-top:16px;border-top:1px solid #1e293b;text-align:center;color:var(--muted);font-size:.82rem}
+    a{color:var(--sky)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">Manifest V3 WebExtension &bull; permissions: [] &bull; MIT License</div>
+    <h1>checkers-browser-extension — Interactive 1–32 PDN Map</h1>
+    <p class="sub">Zero-permission open-source browser extension for Chrome, Firefox, and Chromium-based browsers. Click any playable dark square below to test the exact popup coordinate map used inside the extension.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="mini-head">
+          <div class="mini-brand">
+            <img src="./icon48.png" alt="Next Checkers Move icon">
+            <span>Popup Live Preview</span>
+          </div>
+          <span class="elo-pill">⚡ 3400+ NNUE</span>
+        </div>
+        <div id="mini-board" class="mini-board" aria-label="Interactive PDN 1-32 Reference Map"></div>
+        <div id="sq-info" class="info-bar">Tap any numbered dark square (1–32) to inspect coordinates</div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h2 style="margin:0 0 8px;font-size:1.1rem">Official Verified Installs &amp; Source</h2>
+          <p style="margin:0 0 12px;color:var(--muted);font-size:.9rem">Runs in an isolated sandbox with <code>permissions: []</code> — zero access to open tabs, browsing history, cookies, or personal data.</p>
+          <div class="btn-row">
+            <a class="btn chrome" href="https://chromewebstore.google.com/detail/next-checkers-move-%E2%80%94-chec/eabhiphjbgjdpiooggkkaakpnoaenjel" target="_blank" rel="noopener">🌐 Chrome Web Store</a>
+            <a class="btn firefox" href="https://addons.mozilla.org/en-US/firefox/addon/next-checkers-move/" target="_blank" rel="noopener">🦊 Firefox Add-ons</a>
+            <a class="btn" href="https://github.com/Machine4321/checkers-browser-extension" target="_blank" rel="noopener">💻 GitHub Source (MIT)</a>
+          </div>
+          <a class="btn primary" href="https://nextcheckersmove.com/" target="_blank" rel="noopener" style="width:100%;justify-content:center">♟️ Launch Full 3400+ Elo Web Solver →</a>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 6px;font-size:1.02rem">Companion Tools on NextCheckersMove.com</h2>
+          <div class="links">
+            <a class="link-card" href="https://nextcheckersmove.com/puzzle.html" target="_blank" rel="noopener">
+              <strong>🧩 Daily Puzzles</strong>
+              <span>Engine-verified multi-jump tactics</span>
+            </a>
+            <a class="link-card" href="https://nextcheckersmove.com/openings.html" target="_blank" rel="noopener">
+              <strong>📖 Master Openings</strong>
+              <span>Interactive 18 GAYP &amp; 3-move systems</span>
+            </a>
+            <a class="link-card" href="https://nextcheckersmove.com/review.html" target="_blank" rel="noopener">
+              <strong>📊 Game Review</strong>
+              <span>PDN analysis &amp; blunder detection</span>
+            </a>
+            <a class="link-card" href="https://nextcheckersmove.com/play.html" target="_blank" rel="noopener">
+              <strong>🤖 Play vs AI Bots</strong>
+              <span>Beginner to 3400+ Elo opponents</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Open-source Manifest V3 extension maintained by <a href="https://nextcheckersmove.com/" target="_blank" rel="noopener">Next Checkers Move</a> &bull;
+      <a href="https://nextcheckersmove.com/rules.html" target="_blank" rel="noopener">World Checkers Rules</a>
+    </footer>
+  </div>
+
+  <script src="./popup.js"></script>
+</body>
+</html>
